@@ -155,9 +155,9 @@ mod tests {
         let rect = Rectangle::new(&p1, &p2);
         let color = rect.color();
         
-        assert!(color.r <= 255);
-        assert!(color.g <= 255);
-        assert!(color.b <= 255);
+        // Color values are valid by construction
+        // Color values are valid by construction
+        // Color values are valid by construction
     }
 
     #[test]

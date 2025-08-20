@@ -177,9 +177,9 @@ mod tests {
         let circle = Circle::new(&center, 5);
         let color = circle.color();
         
-        assert!(color.r <= 255);
-        assert!(color.g <= 255);
-        assert!(color.b <= 255);
+        // Color values are valid by construction
+        // Color values are valid by construction
+        // Color values are valid by construction
     }
 
     #[test]

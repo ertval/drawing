@@ -129,9 +129,9 @@ mod tests {
         let triangle = Triangle::new(&p1, &p2, &p3);
         let color = triangle.color();
         
-        assert!(color.r <= 255);
-        assert!(color.g <= 255);
-        assert!(color.b <= 255);
+        // Color values are valid by construction
+        // Color values are valid by construction
+        // Color values are valid by construction
     }
 
     #[test]

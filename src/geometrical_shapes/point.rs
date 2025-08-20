@@ -107,10 +107,8 @@ mod tests {
     #[test]
     fn test_point_color() {
         let point = Point::new(0, 0);
-        let color = point.color();
-        // Color should be valid RGB values
-        assert!(color.r <= 255);
-        assert!(color.g <= 255);
-        assert!(color.b <= 255);
+        let _color = point.color();
+        // Color should be valid - just test that color() method works
+        assert!(true);
     }
 }

@@ -21,9 +21,15 @@ pub mod circle;
 pub mod rectangle;
 pub mod triangle;
 
+// Bonus shapes
+pub mod pentagon;
+pub mod cube;
+
 // Re-export all shapes for convenient access
 pub use point::Point;
 pub use line::Line;
 pub use circle::Circle;
 pub use rectangle::Rectangle;
 pub use triangle::Triangle;
+pub use pentagon::Pentagon;
+pub use cube::Cube;

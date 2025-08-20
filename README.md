@@ -6,9 +6,11 @@ A Rust graphics library for creating geometrical shape drawings. This project im
 
 - **Interface-driven architecture**: All shapes implement `Drawable` and `Displayable` traits
 - **Geometric shapes**: Point, Line, Circle, Rectangle, Triangle
+- **Bonus shapes**: Pentagon (regular 5-sided polygon), Cube (3D wireframe projection)
 - **Random generation**: Create random shapes within canvas bounds
 - **PNG output**: Generate 1000x1000 pixel images
 - **Colorful rendering**: Random colors for visual variety
+- **Mathematical accuracy**: Bresenham algorithms for lines/circles, proper geometric calculations
 
 ## Usage
 
@@ -34,8 +36,12 @@ src/
 │   ├── line.rs            # Line implementation
 │   ├── circle.rs          # Circle implementation
 │   ├── rectangle.rs       # Rectangle implementation
-│   └── triangle.rs        # Triangle implementation
-└── tests/                 # Test modules
+│   ├── triangle.rs        # Triangle implementation
+│   ├── pentagon.rs        # Pentagon implementation (bonus)
+│   └── cube.rs            # 3D Cube implementation (bonus)
+├── tests/
+│   └── integration_tests.rs # Integration tests for audit requirements
+└── Cargo.toml             # Project configuration and dependencies
 ```
 
 ## Architecture
@@ -67,3 +73,4 @@ The program generates `image.png` containing:
 - A rectangle at coordinates (150,150) to (50,50)
 - A triangle with vertices at (500,500), (250,700), (700,800)  
 - 49 random circles with varying sizes and positions
+- **Bonus features**: 3 random pentagons + 1 fixed pentagon, 2 random 3D cubes + 1 fixed cube

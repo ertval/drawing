@@ -25,7 +25,33 @@ fn main() {
         gs::Circle::random(image.width, image.height).draw(&mut image);
     }
 
+    // Bonus features demonstration
+    println!("Adding bonus shapes to the image:");
+    
+    // Add a few pentagons
+    println!("- Adding pentagons...");
+    for _ in 0..3 {
+        gs::Pentagon::random(image.width, image.height).draw(&mut image);
+    }
+    
+    // Add specific pentagon
+    let pentagon_center = gs::Point::new(300, 300);
+    let pentagon = gs::Pentagon::new(&pentagon_center, 60);
+    pentagon.draw(&mut image);
+    
+    // Add a few 3D cubes
+    println!("- Adding 3D cubes...");
+    for _ in 0..2 {
+        gs::Cube::random(image.width, image.height).draw(&mut image);
+    }
+    
+    // Add specific cube
+    let cube_center = gs::Point::new(750, 300);
+    let cube = gs::Cube::new(&cube_center, 80);
+    cube.draw(&mut image);
+
     raster::save(&image, "image.png").unwrap();
+    println!("Image with bonus shapes saved as 'image.png'");
 }
 
 impl Displayable for Image {
