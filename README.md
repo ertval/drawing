@@ -1,4 +1,4 @@
-# Drawing Module - Zone01
+# Drawing Module - Rust
 
 A Rust graphics library for creating geometrical shape drawings. This project implements various shapes (points, lines, circles, rectangles, triangles) that can be drawn to PNG images with randomized colors and positions.
 
