@@ -70,7 +70,7 @@ impl Circle {
 
         // Handle edge case of zero radius
         if r <= 0 {
-            image.display(cx, cy, self.color);
+            image.display(cx, cy, self.color.clone());
             return;
         }
 
@@ -97,14 +97,14 @@ impl Circle {
 
     /// Draw the 8 symmetric points for a circle
     fn draw_circle_points(&self, image: &mut Image, cx: i32, cy: i32, x: i32, y: i32) {
-        image.display(cx + x, cy + y, self.color);
-        image.display(cx - x, cy + y, self.color);
-        image.display(cx + x, cy - y, self.color);
-        image.display(cx - x, cy - y, self.color);
-        image.display(cx + y, cy + x, self.color);
-        image.display(cx - y, cy + x, self.color);
-        image.display(cx + y, cy - x, self.color);
-        image.display(cx - y, cy - x, self.color);
+        image.display(cx + x, cy + y, self.color.clone());
+        image.display(cx - x, cy + y, self.color.clone());
+        image.display(cx + x, cy - y, self.color.clone());
+        image.display(cx - x, cy - y, self.color.clone());
+        image.display(cx + y, cy + x, self.color.clone());
+        image.display(cx - y, cy + x, self.color.clone());
+        image.display(cx + y, cy - x, self.color.clone());
+        image.display(cx - y, cy - x, self.color.clone());
     }
 }
 
@@ -114,7 +114,7 @@ impl Drawable for Circle {
     }
 
     fn color(&self) -> Color {
-        self.color
+        self.color.clone()
     }
 }
 

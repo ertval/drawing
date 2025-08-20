@@ -67,7 +67,7 @@ impl Line {
         let mut err = dx + dy;
 
         loop {
-            image.display(x0, y0, self.color);
+            image.display(x0, y0, self.color.clone());
 
             if x0 == x1 && y0 == y1 {
                 break;
@@ -92,7 +92,7 @@ impl Drawable for Line {
     }
 
     fn color(&self) -> Color {
-        self.color
+        self.color.clone()
     }
 }
 

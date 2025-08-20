@@ -56,11 +56,11 @@ impl Point {
 
 impl Drawable for Point {
     fn draw(&self, image: &mut Image) {
-        image.display(self.x, self.y, self.color);
+        image.display(self.x, self.y, self.color.clone());
     }
 
     fn color(&self) -> Color {
-        self.color
+        self.color.clone()
     }
 }
 
@@ -91,7 +91,7 @@ mod tests {
         let point2 = Point::random(1000, 1000);
         
         // Very unlikely to be exactly the same with such a large range
-        assert!(point1.x != point2.x || point1.y != point2.y || point1.color != point2.color);
+        assert!(point1.x != point2.x || point1.y != point2.y);
     }
 
     #[test]
