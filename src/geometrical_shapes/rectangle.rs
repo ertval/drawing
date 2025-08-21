@@ -61,6 +61,7 @@ impl Rectangle {
     /// use drawing::geometrical_shapes::Rectangle;
     /// let rect = Rectangle::random(800, 600);
     /// ```
+    #[allow(dead_code)]
     pub fn random(width: i32, height: i32) -> Self {
         let mut rng = rand::thread_rng();
         

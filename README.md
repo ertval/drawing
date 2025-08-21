@@ -18,12 +18,29 @@ A Rust graphics library for creating geometrical shape drawings. This project im
 # Build the project
 cargo build
 
-# Run the program to generate image.png
+# Run the default binary to generate image.png
 cargo run
+
+# Run the bonus binary to generate bonus.png
+cargo run --bin bonus
 
 # Run tests
 cargo test
 ```
+
+### Run modes
+
+- Default binary (`drawing`, runs `src/main.rs`):
+    - Canvas: 1000×1000
+    - Draws a random line and point, a specific rectangle and triangle, and 49 random circles
+    - Also adds a few pentagons and cubes
+    - Output: `image.png` in the repo root
+
+- Bonus binary (`bonus`, runs `src/main_bonus.rs`):
+    - Canvas: 1000×1000
+    - Draws 100 random shapes across all types (Point, Line, Circle, Rectangle, Triangle, Pentagon, Cube)
+    - Renders center text: "BONUS SHAPES", "100 RANDOM", "GEOMETRIES"
+    - Output: `bonus.png` in the repo root
 
 ### Library API Usage
 
@@ -80,6 +97,7 @@ raster = "0.2.0"  # For Image type
 ```
 src/
 ├── main.rs                 # Main application entry point
+├── main_bonus.rs           # Bonus application entry point
 
 Note: this crate provides both a binary (the `main.rs` executable) and a library API
 via `lib.rs` so the shapes and traits are available to integration tests and to other
@@ -98,6 +116,9 @@ crates that may depend on `drawing`.
 │   └── integration_tests.rs # Integration tests for audit requirements
 └── Cargo.toml             # Project configuration and dependencies
 ```
+
+Notes:
+- `Cargo.toml` defines two binaries: `drawing` (default-run) and `bonus`. Use `cargo run` for the default and `cargo run --bin bonus` for the bonus.
 
 ## Architecture
 
@@ -127,9 +148,13 @@ This project fulfills the Zone01 drawing module requirements:
 
 ## Generated Output
 
-The program generates `image.png` containing:
+Default binary generates `image.png` containing:
 - Random lines and points
 - A rectangle at coordinates (150,150) to (50,50)
 - A triangle with vertices at (500,500), (250,700), (700,800)  
 - 49 random circles with varying sizes and positions
 - **Bonus features**: 3 random pentagons + 1 fixed pentagon, 2 random 3D cubes + 1 fixed cube
+
+Bonus binary generates `bonus.png` containing:
+- 100 random shapes across all available types
+- White pixel-art text in the middle: "BONUS SHAPES", "100 RANDOM", "GEOMETRIES"
