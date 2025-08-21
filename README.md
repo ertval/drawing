@@ -25,6 +25,56 @@ cargo run
 cargo test
 ```
 
+### Library API Usage
+
+You can also use this crate as a library in your own projects:
+
+```rust
+use drawing::geometrical_shapes::*;
+use raster::{Color, Image};
+
+fn main() {
+    // Create a 500x500 canvas
+    let mut image = Image::blank(500, 500);
+    
+    // Create some shapes
+    let center = Point::new(250, 250);
+    let circle = Circle::new(&center, 50);
+    
+    let line = Line::new(
+        &Point::new(50, 50), 
+        &Point::new(450, 450)
+    );
+    
+    let rectangle = Rectangle::new(
+        &Point::new(100, 100),
+        &Point::new(200, 200)
+    );
+    
+    // Draw them to the image
+    circle.draw(&mut image);
+    line.draw(&mut image);
+    rectangle.draw(&mut image);
+    
+    // Generate random shapes
+    for _ in 0..10 {
+        Circle::random(500, 500).draw(&mut image);
+        Line::random(500, 500).draw(&mut image);
+    }
+    
+    // Save the result
+    raster::save(&image, "my_drawing.png").unwrap();
+}
+```
+
+To use this library in your project, add it to your `Cargo.toml`:
+
+```toml
+[dependencies]
+drawing = { path = "path/to/drawing" }
+raster = "0.2.0"  # For Image type
+```
+
 ## Project Structure
 
 ```
@@ -70,6 +120,10 @@ This project fulfills the Zone01 drawing module requirements:
 - Generates PNG images with diverse shape collections
 - Uses test-driven development practices
 - Maintains clean, modular code architecture
+
+### Known Issues
+
+- A future-compatibility warning may appear from `bitflags v0.7.0` (transitive dependency). This doesn't affect functionality and will be resolved when the `raster` crate updates its PNG dependency.
 
 ## Generated Output
 

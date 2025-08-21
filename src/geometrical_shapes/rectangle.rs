@@ -50,6 +50,35 @@ impl Rectangle {
         }
     }
 
+    /// Create a random rectangle within the given bounds
+    /// 
+    /// # Arguments
+    /// * `width` - Maximum width for rectangle coordinates
+    /// * `height` - Maximum height for rectangle coordinates
+    /// 
+    /// # Examples
+    /// ```
+    /// use drawing::geometrical_shapes::Rectangle;
+    /// let rect = Rectangle::random(800, 600);
+    /// ```
+    pub fn random(width: i32, height: i32) -> Self {
+        let mut rng = rand::thread_rng();
+        
+        // Generate two random points ensuring some minimum size
+        let min_size = 10;
+        let max_size = width.min(height) / 4;
+        
+        let x1 = rng.gen_range(0..width - max_size);
+        let y1 = rng.gen_range(0..height - max_size);
+        let w = rng.gen_range(min_size..=max_size);
+        let h = rng.gen_range(min_size..=max_size);
+        
+        let point1 = Point::new(x1, y1);
+        let point2 = Point::new(x1 + w, y1 + h);
+        
+        Rectangle::new(&point1, &point2)
+    }
+
     /// Draw the rectangle outline using line segments
     fn draw_rectangle(&self, image: &mut Image) {
         let x1 = self.top_left.x;

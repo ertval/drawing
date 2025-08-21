@@ -40,6 +40,37 @@ impl Triangle {
         }
     }
 
+    /// Create a random triangle within the given bounds
+    /// 
+    /// # Arguments
+    /// * `width` - Maximum width for triangle vertices
+    /// * `height` - Maximum height for triangle vertices
+    /// 
+    /// # Examples
+    /// ```
+    /// use drawing::geometrical_shapes::Triangle;
+    /// let triangle = Triangle::random(800, 600);
+    /// ```
+    pub fn random(width: i32, height: i32) -> Self {
+        let mut rng = rand::thread_rng();
+        
+        // Generate three random points within bounds
+        let point1 = Point::new(
+            rng.gen_range(0..width),
+            rng.gen_range(0..height),
+        );
+        let point2 = Point::new(
+            rng.gen_range(0..width),
+            rng.gen_range(0..height),
+        );
+        let point3 = Point::new(
+            rng.gen_range(0..width),
+            rng.gen_range(0..height),
+        );
+        
+        Triangle::new(&point1, &point2, &point3)
+    }
+
     /// Draw the triangle outline using line segments
     fn draw_triangle(&self, image: &mut Image) {
         // Draw three edges of the triangle

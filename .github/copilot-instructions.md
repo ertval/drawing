@@ -1,76 +1,54 @@
-# Copilot Instructions for Drawing Project
+# Copilot Instructions — drawing (Rust)
 
-## Project Overview
-This is a **Zone01** academic module for creating geometrical shape drawings. The project implements a graphics library that generates PNG images containing various shapes (lines, circles, rectangles, triangles) with randomized colors and positions.
+Quick: this file shows the repo-specific patterns and examples an AI agent needs to be productive.
 
-## Architecture & Key Components
+Architecture highlights
+- Shapes are implemented under `src/geometrical_shapes/` and re-exported from that module (`mod.rs`). See `src/geometrical_shapes/mod.rs`.
+- Two small traits are the contract: `Drawable` (shapes implement `draw(&self, &mut Image)` and `color()`) and `Displayable` (pixel-level API `display(x,y,color)`). See `src/geometrical_shapes/mod.rs` and `src/lib.rs`.
+- `src/lib.rs` implements `Displayable` for `raster::Image` so unit/integration tests can draw using the same API; keep that impl in the library crate (tests compile the library).
 
-### Core Design Pattern
-- **Interface-driven architecture**: All shapes implement `Drawable` and `Displayable` traits/interfaces
-- **Package structure**: Use `geometrical_shapes.*` package namespace
-- **Trait/Interface requirements**:
-  - `Drawable`: `draw()` and `color()` methods
-  - `Displayable`: `display(x, y, color)` method
+Build / test / run (concrete)
+- Build: `cargo build` (or `cargo build --release` for optimized binary).
+- Run the default demo: `cargo run` — this runs `src/main.rs` and writes `image.png` in the repository root (canvas: 1000×1000 as used in `main.rs`).
+- Run the bonus demo: `cargo run --bin drawing --features bonus` or inspect `src/main_bonus.rs` and run it directly via `cargo run --bin <name>` if multiple bins are defined in Cargo.toml.
+- Tests: `cargo test -- --nocapture` to see printed debug output from tests. Unit tests live inside shape files (e.g. `circle.rs`, `point.rs`) and integration tests are in `tests/`.
 
-### Shape Implementation Requirements
-Each shape must provide:
-- `new()` constructor with specific signatures:
-  - `Point(i32, i32)` - coordinates
-  - `Line(&Point, &Point)` - two point references  
-  - `Triangle(&Point, &Point, &Point)` - three point references
-  - `Rectangle(&Point, &Point)` - two point references
-  - `Circle(&Point, i32)` - center point and radius
-- `random()` method for `Point`, `Line`, and `Circle` shapes
-- Proper drawing algorithms (Bresenham's for lines/circles, trigonometry for complex shapes)
+Key conventions and patterns (concrete)
+- Module & export pattern: add a new shape file `src/geometrical_shapes/foo.rs`, declare `pub mod foo;` in `mod.rs`, and `pub use foo::Foo;` so callers import via `geometrical_shapes::Foo`.
+- Constructor signatures: follow existing shapes' signatures — e.g. `Point::new(x:i32,y:i32)`, `Circle::new(&Point, radius:i32)`. If the shape should be random-placeable, add `fn random(width: i32, height: i32) -> Self`.
+- Drawing API: use `image.display(x, y, color)` (not `image.set_pixel` directly) — `display` is implemented in `src/lib.rs` and performs bounds checks; rely on it for safety.
+- Algorithms: reuse existing algorithms for correctness expectations: `circle.rs` uses Bresenham (see `draw_circle`/`draw_circle_points`); `line.rs` follows a Bresenham-like approach — match that style for new shapes that rasterize pixels.
+- Randomness: shapes use `rand::thread_rng()` to pick color and positions. Tests only assert bounds/behavior, not specific RNG outputs.
 
-## Development Workflow
+Examples (copy-paste-ready references)
+- Safe pixel write: `image.display(cx + x, cy + y, self.color.clone());` (see `src/geometrical_shapes/circle.rs`)
+- Random circle creation: `Circle::random(image.width, image.height)` (used in `src/main.rs` loop that adds 50 circles).
+- Library-display implementation: `src/lib.rs` contains `impl geometrical_shapes::Displayable for raster::Image { fn display(&mut self, x: i32, y: i32, color: Color) { ... } }` — do not duplicate elsewhere.
 
-### Build & Test Commands
-```bash
-# Build the project
-./build.sh
+Adding a new shape — checklist
+1. Create `src/geometrical_shapes/<shape>.rs` implementing `Drawable` + required constructors.
+2. If randomness makes sense, add `fn random(width:i32,height:i32) -> Self` and ensure center/radius/vertices respect bounds (see `circle.rs` pattern).
+3. Export in `src/geometrical_shapes/mod.rs` and re-export in lib if needed.
+4. Add unit tests inside the new module (happy path + bounds + a simple draw smoke test). Follow existing tests' style.
+5. Run `cargo test` and `cargo run` to visually verify `image.png`.
 
-# Run comprehensive test suite (40 tests expected)
-# Tests validate interfaces, random methods, and integration workflows
-```
+Debugging notes
+- When editing drawing logic, run `cargo test -- --nocapture` to see printed diagnostics from tests and `cargo run` to re-generate `image.png` for visual inspection.
+- Keep `Displayable` impl in `src/lib.rs`. If you move it, tests may fail because they expect the library to provide the impl.
+- For heavy iteration, use `cargo run --release` to produce images faster but keep tests in debug mode.
 
-### Key Files to Understand
-- `requirements.md` - Original Rust specification (project adapted to Java)
-- `audit.md` - Acceptance criteria and functional requirements
-- `IMPLEMENTATION_CHECKLIST.md` - Implementation tracking with detailed status
-- `image.png` - Generated output for visual verification
+Files to inspect first
+- `src/geometrical_shapes/mod.rs` — trait contracts and re-exports.
+- `src/lib.rs` — `Displayable` impl for `raster::Image` and library exports.
+- `src/main.rs` & `src/main_bonus.rs` — how shapes are composed and image size / count conventions (50 random circles in main loop).
+- `src/geometrical_shapes/{circle.rs,point.rs,line.rs}` — canonical examples for algorithms, random(), and tests.
 
-## Project-Specific Conventions
+If something is missing
+- If you can't find `cargo` or test failures mention missing traits, first check `Cargo.toml` for dependencies (`raster`, `rand`) and ensure the `Displayable` impl is present in `src/lib.rs`.
 
-### Image Generation Pattern
-- Use 1000x1000 canvas size
-- Generate exactly 50 random circles in main loop
-- Output filename must be `image.png`
-- Validate pixel bounds before drawing (`x >= 0 && x < width && y >= 0 && y < height`)
+Questions for the maintainer
+- Should new shapes always expose `random(width,height)`? (current code implements it for Point, Line, Circle and many bonus shapes.)
+- Are there any CI lint rules or exact test counts we must preserve? (tests currently live locally under `tests/` and inside modules.)
 
-### Testing Approach
-- **Test-driven development (TDD)** - implement tests before functionality
-- **40/40 test coverage** - comprehensive suite covering all interfaces and edge cases
+Please review this file and tell me any unclear or missing project-specific rules to iterate.
 - **Integration tests** - validate complete workflow from shape creation to image output
-- Test random methods for proper behavior within canvas bounds
-
-### Code Quality Standards
-- Follow Java naming conventions (PascalCase classes, camelCase methods)
-- Implement proper error handling and input validation
-- Keep `main()` function clean with minimal logic - delegate to shape classes
-- Use appropriate mathematical algorithms for shape rendering
-- Maintain clean separation between shape logic and drawing implementation
-
-## Common Pitfalls to Avoid
-- Don't implement shapes as simple structs - use proper OOP with interfaces
-- Ensure random methods respect canvas boundaries
-- Validate all coordinate inputs before drawing operations
-- Don't hardcode colors - implement proper color randomization
-- Remember to handle edge cases in drawing algorithms (e.g., zero-radius circles)
-
-## Academic Context
-This is a **Zone01** module focusing on:
-- Interface design and implementation
-- Geometric algorithms and computer graphics basics
-- Test-driven development practices
-- Clean code architecture and documentation
