@@ -141,7 +141,7 @@ mod tests {
         let start = Point::new(0, 0);
         let end = Point::new(1, 1);
         let line = Line::new(&start, &end);
-        let color = line.color();
+    let _color = line.color();
         
         // Color values are valid by construction
         assert!(true);

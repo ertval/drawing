@@ -127,7 +127,7 @@ mod tests {
         let p2 = Point::new(1, 0);
         let p3 = Point::new(0, 1);
         let triangle = Triangle::new(&p1, &p2, &p3);
-        let color = triangle.color();
+    let _color = triangle.color();
         
         // Color values are valid by construction
         // Color values are valid by construction

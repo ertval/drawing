@@ -5,6 +5,7 @@ pub trait Drawable {
     /// Draw the shape onto the provided image
     fn draw(&self, image: &mut Image);
     /// Get the color of the shape
+    #[allow(dead_code)]
     fn color(&self) -> Color;
 }
 

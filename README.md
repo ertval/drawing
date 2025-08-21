@@ -30,6 +30,11 @@ cargo test
 ```
 src/
 ├── main.rs                 # Main application entry point
+
+Note: this crate provides both a binary (the `main.rs` executable) and a library API
+via `lib.rs` so the shapes and traits are available to integration tests and to other
+crates that may depend on `drawing`.
+
 ├── geometrical_shapes/     # Shape implementations module
 │   ├── mod.rs             # Module definition and traits
 │   ├── point.rs           # Point implementation

@@ -26,7 +26,7 @@ fn audit_shapes_functionality_test() {
     // This demonstrates that all shapes have the required constructors and implement the required traits
     
     use drawing::geometrical_shapes::*;
-    use raster::{Color, Image};
+    use raster::Image;
     
     let mut test_image = Image::blank(200, 200);
     

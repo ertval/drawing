@@ -175,7 +175,7 @@ mod tests {
     fn test_circle_color() {
         let center = Point::new(0, 0);
         let circle = Circle::new(&center, 5);
-        let color = circle.color();
+    let _color = circle.color();
         
         // Color values are valid by construction
         // Color values are valid by construction

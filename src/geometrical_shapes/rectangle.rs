@@ -153,7 +153,7 @@ mod tests {
         let p1 = Point::new(0, 0);
         let p2 = Point::new(10, 10);
         let rect = Rectangle::new(&p1, &p2);
-        let color = rect.color();
+    let _color = rect.color();
         
         // Color values are valid by construction
         // Color values are valid by construction
