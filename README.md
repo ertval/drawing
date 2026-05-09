@@ -106,5 +106,3 @@ The project also includes implementations for:
 - 🧊 **Cube**: Isometric 3D projection on a 2D canvas.
 
 ---
-
-*Generated with ❤️ by Antigravity*
