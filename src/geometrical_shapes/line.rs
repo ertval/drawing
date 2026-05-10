@@ -6,8 +6,8 @@ use crate::geometrical_shapes::{Drawable, Point};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Line {
-    pub a: Point,
-    pub b: Point,
+    a: Point,
+    b: Point,
 }
 
 impl Line {
@@ -26,16 +26,24 @@ impl Line {
             b: Point::new(x1, y1),
         }
     }
+
+    pub fn a(&self) -> &Point {
+        &self.a
+    }
+
+    pub fn b(&self) -> &Point {
+        &self.b
+    }
 }
 
 impl Drawable for Line {
     fn draw(&self, image: &mut Image) {
         draw_line(
             image,
-            self.a.x,
-            self.a.y,
-            self.b.x,
-            self.b.y,
+            self.a.x(),
+            self.a.y(),
+            self.b.x(),
+            self.b.y(),
             self.color(),
         );
     }
@@ -57,10 +65,10 @@ mod tests {
         for _ in 0..800 {
             let line = Line::random(w, h);
 
-            assert!(line.a.x >= 0 && line.a.x < w);
-            assert!(line.a.y >= 0 && line.a.y < h);
-            assert!(line.b.x >= 0 && line.b.x < w);
-            assert!(line.b.y >= 0 && line.b.y < h);
+            assert!(line.a().x() >= 0 && line.a().x() < w);
+            assert!(line.a().y() >= 0 && line.a().y() < h);
+            assert!(line.b().x() >= 0 && line.b().x() < w);
+            assert!(line.b().y() >= 0 && line.b().y() < h);
         }
     }
 

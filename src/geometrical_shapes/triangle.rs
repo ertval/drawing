@@ -5,9 +5,9 @@ use crate::geometrical_shapes::{Drawable, Point};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Triangle {
-    pub a: Point,
-    pub b: Point,
-    pub c: Point,
+    a: Point,
+    b: Point,
+    c: Point,
 }
 
 impl Triangle {
@@ -18,15 +18,27 @@ impl Triangle {
             c: *p3,
         }
     }
+
+    pub fn a(&self) -> &Point {
+        &self.a
+    }
+
+    pub fn b(&self) -> &Point {
+        &self.b
+    }
+
+    pub fn c(&self) -> &Point {
+        &self.c
+    }
 }
 
 impl Drawable for Triangle {
     fn draw(&self, image: &mut Image) {
         let color = self.color();
 
-        draw_line(image, self.a.x, self.a.y, self.b.x, self.b.y, color.clone());
-        draw_line(image, self.b.x, self.b.y, self.c.x, self.c.y, color.clone());
-        draw_line(image, self.c.x, self.c.y, self.a.x, self.a.y, color);
+        draw_line(image, self.a.x(), self.a.y(), self.b.x(), self.b.y(), color.clone());
+        draw_line(image, self.b.x(), self.b.y(), self.c.x(), self.c.y(), color.clone());
+        draw_line(image, self.c.x(), self.c.y(), self.a.x(), self.a.y(), color);
     }
 
     fn color(&self) -> Color {
@@ -46,9 +58,9 @@ mod tests {
 
         let triangle = Triangle::new(&a, &b, &c);
 
-        assert_eq!(triangle.a, a);
-        assert_eq!(triangle.b, b);
-        assert_eq!(triangle.c, c);
+        assert_eq!(*triangle.a(), a);
+        assert_eq!(*triangle.b(), b);
+        assert_eq!(*triangle.c(), c);
     }
 
     #[test]

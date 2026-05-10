@@ -173,38 +173,38 @@ fn audit_06_shapes_have_different_colors() {
 fn audit_shapes_constructors_and_random() {
     // Point
     let p = Point::new(10, 20);
-    assert_eq!(p.x, 10);
-    assert_eq!(p.y, 20);
+    assert_eq!(p.x(), 10);
+    assert_eq!(p.y(), 20);
     let rp = Point::random(500, 500);
-    assert!(rp.x >= 0 && rp.x < 500);
-    assert!(rp.y >= 0 && rp.y < 500);
+    assert!(rp.x() >= 0 && rp.x() < 500);
+    assert!(rp.y() >= 0 && rp.y() < 500);
 
     // Line
     let l = Line::new(&Point::new(1, 2), &Point::new(3, 4));
-    assert_eq!(l.a, Point::new(1, 2));
-    assert_eq!(l.b, Point::new(3, 4));
+    assert_eq!(*l.a(), Point::new(1, 2));
+    assert_eq!(*l.b(), Point::new(3, 4));
     let rl = Line::random(640, 480);
-    assert!(rl.a.x >= 0 && rl.a.x < 640);
-    assert!(rl.b.y >= 0 && rl.b.y < 480);
+    assert!(rl.a().x() >= 0 && rl.a().x() < 640);
+    assert!(rl.b().y() >= 0 && rl.b().y() < 480);
 
     // Circle
     let c = Circle::new(&Point::new(50, 50), 20);
-    assert_eq!(c.center, Point::new(50, 50));
-    assert_eq!(c.radius, 20);
+    assert_eq!(*c.center(), Point::new(50, 50));
+    assert_eq!(c.radius(), 20);
     let rc = Circle::random(300, 300);
-    assert!(rc.center.x >= 0 && rc.center.x < 300);
-    assert!(rc.radius > 0);
+    assert!(rc.center().x() >= 0 && rc.center().x() < 300);
+    assert!(rc.radius() > 0);
 
     // Rectangle (normalises reversed corners)
     let r = Rectangle::new(&Point::new(80, 80), &Point::new(20, 20));
-    assert_eq!(r.top_left, Point::new(20, 20));
-    assert_eq!(r.bottom_right, Point::new(80, 80));
+    assert_eq!(*r.top_left(), Point::new(20, 20));
+    assert_eq!(*r.bottom_right(), Point::new(80, 80));
 
     // Triangle
     let t = Triangle::new(&Point::new(1, 1), &Point::new(2, 2), &Point::new(3, 3));
-    assert_eq!(t.a, Point::new(1, 1));
-    assert_eq!(t.b, Point::new(2, 2));
-    assert_eq!(t.c, Point::new(3, 3));
+    assert_eq!(*t.a(), Point::new(1, 1));
+    assert_eq!(*t.b(), Point::new(2, 2));
+    assert_eq!(*t.c(), Point::new(3, 3));
 }
 
 // ---------------------------------------------------------------------------
@@ -215,9 +215,9 @@ fn audit_b1_pentagon_can_be_drawn() {
     // Construction
     let center = Point::new(100, 100);
     let pentagon = Pentagon::new(&center, 40);
-    assert_eq!(pentagon.center.x, 100);
-    assert_eq!(pentagon.center.y, 100);
-    assert_eq!(pentagon.radius, 40);
+    assert_eq!(pentagon.center().x(), 100);
+    assert_eq!(pentagon.center().y(), 100);
+    assert_eq!(pentagon.radius(), 40);
 
     // Drawing must not panic and must mark at least one pixel.
     let mut img = Image::blank(200, 200);
@@ -233,9 +233,9 @@ fn audit_b1_pentagon_can_be_drawn() {
 
     // random() stays within image bounds.
     let rp = Pentagon::random(500, 500);
-    assert!(rp.center.x >= 0 && rp.center.x < 500);
-    assert!(rp.center.y >= 0 && rp.center.y < 500);
-    assert!(rp.radius > 0);
+    assert!(rp.center().x() >= 0 && rp.center().x() < 500);
+    assert!(rp.center().y() >= 0 && rp.center().y() < 500);
+    assert!(rp.radius() > 0);
 }
 
 // ---------------------------------------------------------------------------
@@ -246,9 +246,9 @@ fn audit_b2_cube_can_be_drawn() {
     // Construction
     let center = Point::new(150, 150);
     let cube = Cube::new(&center, 60);
-    assert_eq!(cube.center.x, 150);
-    assert_eq!(cube.center.y, 150);
-    assert_eq!(cube.size, 60);
+    assert_eq!(cube.center().x(), 150);
+    assert_eq!(cube.center().y(), 150);
+    assert_eq!(cube.size(), 60);
 
     // Drawing must not panic.
     let mut img = Image::blank(300, 300);
@@ -264,7 +264,7 @@ fn audit_b2_cube_can_be_drawn() {
 
     // random() stays within image bounds.
     let rc = Cube::random(600, 400);
-    assert!(rc.center.x >= 0 && rc.center.x < 600);
-    assert!(rc.center.y >= 0 && rc.center.y < 400);
-    assert!(rc.size > 0);
+    assert!(rc.center().x() >= 0 && rc.center().x() < 600);
+    assert!(rc.center().y() >= 0 && rc.center().y() < 400);
+    assert!(rc.size() > 0);
 }

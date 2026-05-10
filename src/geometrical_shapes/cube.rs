@@ -5,8 +5,8 @@ use rand::Rng;
 /// A 3D cube projected to 2D space, defined by center point and size
 #[derive(Debug, Clone)]
 pub struct Cube {
-    pub center: Point,
-    pub size: i32,
+    center: Point,
+    size: i32,
     color: Color,
 }
 
@@ -64,12 +64,20 @@ impl Cube {
         Cube::new(&center, size)
     }
 
+    pub fn center(&self) -> &Point {
+        &self.center
+    }
+
+    pub fn size(&self) -> i32 {
+        self.size
+    }
+
     /// Calculate the 8 vertices of the cube in 3D space, then project to 2D
     /// Using an isometric-like projection for visual appeal
     fn get_projected_vertices(&self) -> Vec<Point> {
         let half_size = self.size / 2;
-        let cx = self.center.x;
-        let cy = self.center.y;
+        let cx = self.center.x();
+        let cy = self.center.y();
         
         // 3D vertices of a cube (relative to center)
         let vertices_3d = [
@@ -98,22 +106,22 @@ impl Cube {
         let vertices = self.get_projected_vertices();
         
         // Draw front face (vertices 0-3)
-        self.draw_line(image, vertices[0].x, vertices[0].y, vertices[1].x, vertices[1].y);
-        self.draw_line(image, vertices[1].x, vertices[1].y, vertices[2].x, vertices[2].y);
-        self.draw_line(image, vertices[2].x, vertices[2].y, vertices[3].x, vertices[3].y);
-        self.draw_line(image, vertices[3].x, vertices[3].y, vertices[0].x, vertices[0].y);
+        self.draw_line(image, vertices[0].x(), vertices[0].y(), vertices[1].x(), vertices[1].y());
+        self.draw_line(image, vertices[1].x(), vertices[1].y(), vertices[2].x(), vertices[2].y());
+        self.draw_line(image, vertices[2].x(), vertices[2].y(), vertices[3].x(), vertices[3].y());
+        self.draw_line(image, vertices[3].x(), vertices[3].y(), vertices[0].x(), vertices[0].y());
         
         // Draw back face (vertices 4-7)
-        self.draw_line(image, vertices[4].x, vertices[4].y, vertices[5].x, vertices[5].y);
-        self.draw_line(image, vertices[5].x, vertices[5].y, vertices[6].x, vertices[6].y);
-        self.draw_line(image, vertices[6].x, vertices[6].y, vertices[7].x, vertices[7].y);
-        self.draw_line(image, vertices[7].x, vertices[7].y, vertices[4].x, vertices[4].y);
+        self.draw_line(image, vertices[4].x(), vertices[4].y(), vertices[5].x(), vertices[5].y());
+        self.draw_line(image, vertices[5].x(), vertices[5].y(), vertices[6].x(), vertices[6].y());
+        self.draw_line(image, vertices[6].x(), vertices[6].y(), vertices[7].x(), vertices[7].y());
+        self.draw_line(image, vertices[7].x(), vertices[7].y(), vertices[4].x(), vertices[4].y());
         
         // Draw connecting edges (front to back)
-        self.draw_line(image, vertices[0].x, vertices[0].y, vertices[4].x, vertices[4].y);
-        self.draw_line(image, vertices[1].x, vertices[1].y, vertices[5].x, vertices[5].y);
-        self.draw_line(image, vertices[2].x, vertices[2].y, vertices[6].x, vertices[6].y);
-        self.draw_line(image, vertices[3].x, vertices[3].y, vertices[7].x, vertices[7].y);
+        self.draw_line(image, vertices[0].x(), vertices[0].y(), vertices[4].x(), vertices[4].y());
+        self.draw_line(image, vertices[1].x(), vertices[1].y(), vertices[5].x(), vertices[5].y());
+        self.draw_line(image, vertices[2].x(), vertices[2].y(), vertices[6].x(), vertices[6].y());
+        self.draw_line(image, vertices[3].x(), vertices[3].y(), vertices[7].x(), vertices[7].y());
     }
 
     /// Draw a line using Bresenham's algorithm
@@ -166,9 +174,9 @@ mod tests {
         let center = Point::new(100, 100);
         let cube = Cube::new(&center, 50);
         
-        assert_eq!(cube.center.x, 100);
-        assert_eq!(cube.center.y, 100);
-        assert_eq!(cube.size, 50);
+        assert_eq!(cube.center().x(), 100);
+        assert_eq!(cube.center().y(), 100);
+        assert_eq!(cube.size(), 50);
     }
 
     #[test]
@@ -178,14 +186,14 @@ mod tests {
         let cube = Cube::random(width, height);
         
         // Center should be within reasonable bounds
-        assert!(cube.center.x >= cube.size);
-        assert!(cube.center.x < width - cube.size);
-        assert!(cube.center.y >= cube.size);
-        assert!(cube.center.y < height - cube.size);
+        assert!(cube.center().x() >= cube.size());
+        assert!(cube.center().x() < width - cube.size());
+        assert!(cube.center().y() >= cube.size());
+        assert!(cube.center().y() < height - cube.size());
         
         // Size should be reasonable
-        assert!(cube.size >= 15);
-        assert!(cube.size <= width / 6);
+        assert!(cube.size() >= 15);
+        assert!(cube.size() <= width / 6);
     }
 
     #[test]
@@ -199,12 +207,12 @@ mod tests {
         
         // All vertices should be within reasonable distance from center
         for vertex in &vertices {
-            let dx = (vertex.x - center.x).abs();
-            let dy = (vertex.y - center.y).abs();
+            let dx = (vertex.x() - center.x()).abs();
+            let dy = (vertex.y() - center.y()).abs();
             
             // Should be within a reasonable range considering projection
-            assert!(dx <= cube.size);
-            assert!(dy <= cube.size);
+            assert!(dx <= cube.size());
+            assert!(dy <= cube.size());
         }
     }
 

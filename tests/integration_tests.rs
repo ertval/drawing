@@ -58,8 +58,8 @@ fn integration_geometrical_shapes_module_importable() {
 #[test]
 fn integration_point_new_stores_coordinates() {
     let p = Point::new(7, 13);
-    assert_eq!(p.x, 7);
-    assert_eq!(p.y, 13);
+    assert_eq!(p.x(), 7);
+    assert_eq!(p.y(), 13);
 }
 
 #[test]
@@ -67,8 +67,8 @@ fn integration_line_new_stores_endpoints() {
     let a = Point::new(1, 2);
     let b = Point::new(9, 8);
     let line = Line::new(&a, &b);
-    assert_eq!(line.a, a);
-    assert_eq!(line.b, b);
+    assert_eq!(*line.a(), a);
+    assert_eq!(*line.b(), b);
 }
 
 #[test]
@@ -77,9 +77,9 @@ fn integration_triangle_new_stores_vertices() {
     let p2 = Point::new(10, 0);
     let p3 = Point::new(5, 10);
     let tri = Triangle::new(&p1, &p2, &p3);
-    assert_eq!(tri.a, p1);
-    assert_eq!(tri.b, p2);
-    assert_eq!(tri.c, p3);
+    assert_eq!(*tri.a(), p1);
+    assert_eq!(*tri.b(), p2);
+    assert_eq!(*tri.c(), p3);
 }
 
 #[test]
@@ -87,16 +87,16 @@ fn integration_rectangle_new_normalises_corner_order() {
     // The requirements say "from references to two different points" with no
     // constraint on order, so the implementation must handle reversed corners.
     let rect = Rectangle::new(&Point::new(150, 150), &Point::new(50, 50));
-    assert_eq!(rect.top_left, Point::new(50, 50));
-    assert_eq!(rect.bottom_right, Point::new(150, 150));
+    assert_eq!(*rect.top_left(), Point::new(50, 50));
+    assert_eq!(*rect.bottom_right(), Point::new(150, 150));
 }
 
 #[test]
 fn integration_circle_new_stores_center_and_radius() {
     let center = Point::new(40, 60);
     let circle = Circle::new(&center, 15);
-    assert_eq!(circle.center, center);
-    assert_eq!(circle.radius, 15);
+    assert_eq!(*circle.center(), center);
+    assert_eq!(circle.radius(), 15);
 }
 
 // ---------------------------------------------------------------------------
@@ -106,8 +106,8 @@ fn integration_circle_new_stores_center_and_radius() {
 fn integration_point_random_in_bounds() {
     for _ in 0..200 {
         let p = Point::random(640, 480);
-        assert!(p.x >= 0 && p.x < 640);
-        assert!(p.y >= 0 && p.y < 480);
+        assert!(p.x() >= 0 && p.x() < 640);
+        assert!(p.y() >= 0 && p.y() < 480);
     }
 }
 
@@ -115,10 +115,10 @@ fn integration_point_random_in_bounds() {
 fn integration_line_random_endpoints_in_bounds() {
     for _ in 0..200 {
         let l = Line::random(800, 600);
-        assert!(l.a.x >= 0 && l.a.x < 800);
-        assert!(l.a.y >= 0 && l.a.y < 600);
-        assert!(l.b.x >= 0 && l.b.x < 800);
-        assert!(l.b.y >= 0 && l.b.y < 600);
+        assert!(l.a().x() >= 0 && l.a().x() < 800);
+        assert!(l.a().y() >= 0 && l.a().y() < 600);
+        assert!(l.b().x() >= 0 && l.b().x() < 800);
+        assert!(l.b().y() >= 0 && l.b().y() < 600);
     }
 }
 
@@ -126,9 +126,9 @@ fn integration_line_random_endpoints_in_bounds() {
 fn integration_circle_random_center_and_radius_in_bounds() {
     for _ in 0..200 {
         let c = Circle::random(400, 300);
-        assert!(c.center.x >= 0 && c.center.x < 400);
-        assert!(c.center.y >= 0 && c.center.y < 300);
-        assert!(c.radius > 0);
+        assert!(c.center().x() >= 0 && c.center().x() < 400);
+        assert!(c.center().y() >= 0 && c.center().y() < 300);
+        assert!(c.radius() > 0);
     }
 }
 

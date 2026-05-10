@@ -6,8 +6,8 @@ use std::f64::consts::PI;
 /// A regular pentagon defined by center point and radius
 #[derive(Debug, Clone)]
 pub struct Pentagon {
-    pub center: Point,
-    pub radius: i32,
+    center: Point,
+    radius: i32,
     color: Color,
 }
 
@@ -63,6 +63,14 @@ impl Pentagon {
         Pentagon::new(&center, radius)
     }
 
+    pub fn center(&self) -> &Point {
+        &self.center
+    }
+
+    pub fn radius(&self) -> i32 {
+        self.radius
+    }
+
     /// Calculate the vertices of the pentagon
     fn get_vertices(&self) -> Vec<Point> {
         let mut vertices = Vec::new();
@@ -70,8 +78,8 @@ impl Pentagon {
         // Pentagon has 5 vertices, starting from top and going clockwise
         for i in 0..5 {
             let angle = (i as f64 * 2.0 * PI / 5.0) - (PI / 2.0); // Start from top
-            let x = self.center.x + (self.radius as f64 * angle.cos()) as i32;
-            let y = self.center.y + (self.radius as f64 * angle.sin()) as i32;
+            let x = self.center.x() + (self.radius as f64 * angle.cos()) as i32;
+            let y = self.center.y() + (self.radius as f64 * angle.sin()) as i32;
             vertices.push(Point::new(x, y));
         }
         
@@ -86,7 +94,7 @@ impl Pentagon {
         for i in 0..5 {
             let start = &vertices[i];
             let end = &vertices[(i + 1) % 5]; // Connect to next vertex (wrap around)
-            self.draw_line(image, start.x, start.y, end.x, end.y);
+            self.draw_line(image, start.x(), start.y(), end.x(), end.y());
         }
     }
 
@@ -140,9 +148,9 @@ mod tests {
         let center = Point::new(50, 50);
         let pentagon = Pentagon::new(&center, 25);
         
-        assert_eq!(pentagon.center.x, 50);
-        assert_eq!(pentagon.center.y, 50);
-        assert_eq!(pentagon.radius, 25);
+        assert_eq!(pentagon.center().x(), 50);
+        assert_eq!(pentagon.center().y(), 50);
+        assert_eq!(pentagon.radius(), 25);
     }
 
     #[test]
@@ -152,14 +160,14 @@ mod tests {
         let pentagon = Pentagon::random(width, height);
         
         // Center should be within bounds considering radius
-        assert!(pentagon.center.x >= pentagon.radius);
-        assert!(pentagon.center.x < width - pentagon.radius);
-        assert!(pentagon.center.y >= pentagon.radius);
-        assert!(pentagon.center.y < height - pentagon.radius);
+        assert!(pentagon.center().x() >= pentagon.radius());
+        assert!(pentagon.center().x() < width - pentagon.radius());
+        assert!(pentagon.center().y() >= pentagon.radius());
+        assert!(pentagon.center().y() < height - pentagon.radius());
         
         // Radius should be reasonable
-        assert!(pentagon.radius >= 10);
-        assert!(pentagon.radius <= width / 8);
+        assert!(pentagon.radius() >= 10);
+        assert!(pentagon.radius() <= width / 8);
     }
 
     #[test]
@@ -173,8 +181,8 @@ mod tests {
         
         // All vertices should be roughly the same distance from center
         for vertex in &vertices {
-            let dx = (vertex.x - center.x) as f64;
-            let dy = (vertex.y - center.y) as f64;
+            let dx = (vertex.x() - center.x()) as f64;
+            let dy = (vertex.y() - center.y()) as f64;
             let distance = (dx * dx + dy * dy).sqrt();
             
             // Allow some tolerance for integer rounding

@@ -53,8 +53,8 @@ mod tests {
         for _ in 0..800 {
             let p = Point::random(w, h);
 
-            assert!(p.x >= 0 && p.x < w);
-            assert!(p.y >= 0 && p.y < h);
+            assert!(p.x() >= 0 && p.x() < w);
+            assert!(p.y() >= 0 && p.y() < h);
         }
     }
 }
