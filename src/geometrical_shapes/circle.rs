@@ -6,8 +6,8 @@ use crate::geometrical_shapes::{Drawable, Point};
 
 #[derive(Debug, Clone)]
 pub struct Circle {
-    pub(crate) center: Point,
-    pub(crate) radius: i32,
+    center: Point,
+    radius: i32,
     draw_color: Color,
 }
 
@@ -36,14 +36,22 @@ impl Circle {
             ),
         }
     }
+
+    pub fn center(&self) -> &Point {
+        &self.center
+    }
+
+    pub fn radius(&self) -> i32 {
+        self.radius
+    }
 }
 
 impl Drawable for Circle {
     fn draw(&self, image: &mut Image) {
         draw_circle_outline(
             image,
-            self.center.x,
-            self.center.y,
+            self.center.x(),
+            self.center.y(),
             self.radius,
             self.color(),
         );
@@ -66,9 +74,9 @@ mod tests {
         for _ in 0..800 {
             let c = Circle::random(w, h);
 
-            assert!(c.center.x >= 0 && c.center.x < w);
-            assert!(c.center.y >= 0 && c.center.y < h);
-            assert!(c.radius > 0);
+            assert!(c.center().x() >= 0 && c.center().x() < w);
+            assert!(c.center().y() >= 0 && c.center().y() < h);
+            assert!(c.radius() > 0);
         }
     }
 

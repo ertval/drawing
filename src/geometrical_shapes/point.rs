@@ -6,8 +6,8 @@ use crate::geometrical_shapes::{Displayable, Drawable};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Point {
-    pub x: i32,
-    pub y: i32,
+    x: i32,
+    y: i32,
 }
 
 impl Point {
@@ -20,6 +20,14 @@ impl Point {
         let (x, y) = random_i32_in_range(&mut rng, width, height);
 
         Self { x, y }
+    }
+
+    pub fn x(&self) -> i32 {
+        self.x
+    }
+
+    pub fn y(&self) -> i32 {
+        self.y
     }
 }
 
@@ -45,8 +53,8 @@ mod tests {
         for _ in 0..800 {
             let p = Point::random(w, h);
 
-            assert!(p.x >= 0 && p.x < w);
-            assert!(p.y >= 0 && p.y < h);
+            assert!(p.x() >= 0 && p.x() < w);
+            assert!(p.y() >= 0 && p.y() < h);
         }
     }
 }

@@ -96,3 +96,12 @@ pub(crate) fn random_i32_in_range(
 
     (rng.gen_range(0..w), rng.gen_range(0..h))
 }
+
+// Color background of image
+pub fn fill_image(image: &mut Image, color: raster::Color) {
+    for x in 0..image.width {
+        for y in 0..image.height {
+            image.set_pixel(x, y, color.clone()).unwrap();
+        }
+    }
+}
