@@ -6,8 +6,8 @@ use crate::geometrical_shapes::{Drawable, Point};
 
 #[derive(Debug, Clone)]
 pub struct Circle {
-    pub(crate) center: Point,
-    pub(crate) radius: i32,
+    pub center: Point,
+    pub radius: i32,
     draw_color: Color,
 }
 

@@ -5,8 +5,8 @@ use crate::geometrical_shapes::{Drawable, Point};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Rectangle {
-    pub(crate) top_left: Point,
-    pub(crate) bottom_right: Point,
+    pub top_left: Point,
+    pub bottom_right: Point,
 }
 
 impl Rectangle {

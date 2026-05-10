@@ -5,13 +5,17 @@ use raster::{Color, Image};
 mod helpers;
 
 pub mod circle;
+pub mod cube;
 pub mod line;
+pub mod pentagon;
 pub mod point;
 pub mod rectangle;
 pub mod triangle;
 
 pub use circle::Circle;
+pub use cube::Cube;
 pub use line::Line;
+pub use pentagon::Pentagon;
 pub use point::Point;
 pub use rectangle::Rectangle;
 pub use triangle::Triangle;

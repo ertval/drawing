@@ -5,9 +5,9 @@ use crate::geometrical_shapes::{Drawable, Point};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Triangle {
-    pub(crate) a: Point,
-    pub(crate) b: Point,
-    pub(crate) c: Point,
+    pub a: Point,
+    pub b: Point,
+    pub c: Point,
 }
 
 impl Triangle {

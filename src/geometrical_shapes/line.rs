@@ -6,8 +6,8 @@ use crate::geometrical_shapes::{Drawable, Point};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct Line {
-    pub(crate) a: Point,
-    pub(crate) b: Point,
+    pub a: Point,
+    pub b: Point,
 }
 
 impl Line {
